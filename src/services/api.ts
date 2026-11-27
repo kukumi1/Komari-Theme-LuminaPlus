@@ -877,6 +877,48 @@ export async function getNodesLatestStatus(
   return normalizeRpcLatestStatus(payload);
 }
 
+const ReturnRouteSchema = z.object({
+  city: z.string().default(""),
+  carrier: z.string().default(""),
+  line: z.string().default(""),
+  handoff: z.string().optional(),
+  entry: z.string().optional(),
+  tier: z.number().default(0),
+  confidence: z.string().default("insufficient"),
+  evidence: z.string().default(""),
+  chain: z.array(z.string()).nullish().transform((v) => v ?? []),
+  error: z.string().optional(),
+});
+
+const NodeReturnRoutesSchema = z.object({
+  checked_at: z.number().default(0),
+  routes: z.array(ReturnRouteSchema).default([]),
+});
+
+export type ReturnRoute = z.output<typeof ReturnRouteSchema>;
+export type NodeReturnRoutes = z.output<typeof NodeReturnRoutesSchema>;
+
+/**
+ * fluxlite 面板提供的三网回程结论（按节点 uuid）。原版 Komari 没有这个方法，
+ * 返回 Method not found 时当作没有回程数据，卡片上就不显示这一行。
+ */
+export async function getReturnRoutes(
+  options?: ApiCallOptions,
+): Promise<Record<string, NodeReturnRoutes>> {
+  try {
+    return (await rpcCall(
+      "fluxlite:getReturnRoutes",
+      {},
+      z.record(z.string(), NodeReturnRoutesSchema),
+      options,
+    )) as Record<string, NodeReturnRoutes>;
+  } catch (error) {
+    if (options?.signal?.aborted) throw error;
+    if (isMissingMetricMethod(error)) return {};
+    throw error;
+  }
+}
+
 export async function getNodes(options?: ApiCallOptions): Promise<NodeInfo[]> {
   // 走 common:getNodes（RPC2）：它按 SendIpAddrToGuest 设置下发 ipv4/ipv6（管理员全量 /
   // 访客打码），所以前端能显示 V4/V6；/api/nodes 则永远抹掉 IP，拿不到。

@@ -25,6 +25,7 @@ import { speedRateColor, speedRateColorFromBytes } from "@/utils/metricTone";
 import { supportsFineHover } from "@/utils/mediaQuery";
 import { formatHealthBucketTooltip } from "./pingBucketText";
 import { MultiPingStatus } from "./MultiPingStatus";
+import { ReturnRouteStrip } from "./ReturnRouteStrip";
 import {
   formatCompactExpire,
   formatCompactPercent,
@@ -748,6 +749,7 @@ export const CompactNodeCard = memo(function CompactNodeCard({
           pingError={pingError}
         />
       )}
+      <ReturnRouteStrip uuid={uuid} className="is-compact" />
     </article>
   );
 });

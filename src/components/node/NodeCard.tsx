@@ -43,6 +43,7 @@ import {
 import { IpStackBadges } from "./IpStackBadges";
 import { HealthBucketTooltip } from "./HealthBucketTooltip";
 import { MultiPingStatus } from "./MultiPingStatus";
+import { ReturnRouteStrip } from "./ReturnRouteStrip";
 import { formatHealthBucketTooltip } from "./pingBucketText";
 import { clsx } from "clsx";
 import type { NodeInfo, NodeMetrics, PingOverviewBucket, PingOverviewItem, TrafficTrendSample } from "@/types/komari";
@@ -179,6 +180,7 @@ export const NodeCard = memo(function NodeCard({
               lossColor={lossColor}
             />
           )}
+          <ReturnRouteStrip uuid={uuid} className="is-large" />
         </div>
 
         <NodeCardFooter

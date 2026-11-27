@@ -1,0 +1,70 @@
+/* fluxlite：三网回程一行（面板「线路质量」页的结论，鼠标停留或点按看详情） */
+.return-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 11px;
+}
+.return-strip.is-large { margin-top: 12px; padding-top: 10px; font-size: 12px; }
+.return-strip-label {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding-top: 3px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.return-strip-pills { display: flex; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
+.return-strip-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.return-strip-city { color: var(--text-tertiary); font-size: 10.5px; }
+.return-pill-wrap { position: relative; display: inline-flex; }
+.return-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--fill-tertiary);
+  color: var(--text-secondary);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: help;
+}
+.return-pill:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+.return-pill-carrier { font-family: inherit; font-weight: 700; opacity: 0.65; }
+.return-pill.is-premium { background: color-mix(in srgb, var(--status-success) 15%, transparent); color: var(--status-success); }
+.return-pill.is-quality { background: color-mix(in srgb, var(--status-info) 14%, transparent); color: var(--status-info); }
+.return-pill.is-ordinary { background: var(--fill-secondary); color: var(--text-secondary); }
+.return-pill.is-unknown { background: transparent; border-color: var(--border-strong); color: var(--text-tertiary); }
+.return-pill.is-failed { background: var(--tag-red-bg); color: var(--tag-red-fg); }
+.return-pill.is-inferred { border-style: dashed; border-color: currentColor; }
+.return-pill-detail {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 5;
+  width: max-content;
+  max-width: 230px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text-primary) 92%, black 8%);
+  box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.6);
+  color: var(--surface);
+  padding: 7px 9px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  white-space: pre-line;
+  pointer-events: none;
+}
+.return-pill-detail small { display: block; margin-top: 4px; opacity: 0.7; font-size: 10px; }
